@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tâm tỉ cự</title>
+<meta name="description" content="Bài giảng tương tác về tâm tỉ cự: định nghĩa, sự tồn tại và duy nhất, quy tắc gộp, tọa độ tỉ cự, công thức Leibniz, tập hợp điểm và bài toán cực trị, có chứng minh, hình kéo thả và câu hỏi từ đề thi.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a2b);--ink:light-dark(#10233d,#eef3f8);--soft:light-dark(#53637a,#a9b8ca);--line:light-dark(#cfd7e1,#33475f);--grid:light-dark(#e9edf2,#1d3047);--yel:#ffc81f;--blue:light-dark(#0b3d78,#8cc0ff);--red:light-dark(#d0202e,#ff7a80);--card:light-dark(#fff,#13263c)}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}a{color:var(--blue)}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,52px);align-items:start}.two.gap{margin-top:36px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.08;margin:0 0 14px;font-weight:800}h2{font-size:clamp(26px,3.4vw,36px);line-height:1.12;margin:0 0 12px;font-weight:800}h3{font-size:18px;margin:22px 0 6px}
+p,ul,ol{margin:0 0 12px;max-width:66ch}ul,ol{padding-left:22px}li{margin-bottom:5px}
+.hero{background:var(--yel);color:#10233d}.hero .stage{--card:#fff;--ink:#10233d;--soft:#53637a;--line:#cfd7e1;--grid:#e9edf2;--blue:#0b3d78;--red:#d0202e;color-scheme:light}
+nav{position:sticky;top:0;z-index:5;background:#0b2a52;display:flex;gap:4px;overflow-x:auto;padding:6px max(5vw,16px)}nav a{flex:none;color:#fff;text-decoration:none;padding:10px 12px;border-radius:6px;font-size:14px;font-weight:600}nav a:hover{background:#1c4780}
+section.band:nth-of-type(odd){background:light-dark(#f4f1e6,#102238)}
+.rule{background:var(--yel);color:#10233d;padding:14px 16px;border-radius:8px;margin:14px 0;max-width:66ch}.rule p:last-child{margin:0}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--ink)}
+.stage svg{display:block;width:100%;overflow:hidden;user-select:none;-webkit-user-select:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+button,input:not([type=range]){font:600 16px "Be Vietnam Pro",system-ui,sans-serif;min-height:44px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px}
+input:not([type=range]){width:130px}button{cursor:pointer}button.main,button[aria-pressed=true]{background:#0b3d78;border-color:#0b3d78;color:#fff}
+:focus-visible{outline:3px solid #e06a00;outline-offset:2px}
+.sl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 16px;margin-top:10px}.sl label{font-weight:600;font-size:15px}.sl input{width:100%;height:32px;margin:0;accent-color:var(--blue)}
+.msg{margin-top:10px;font-size:15px}.msg p{margin:0 0 6px;max-width:none;overflow-x:auto;overflow-y:hidden}
+.goal{font-weight:600;margin:0 0 8px}
+.gr{stroke:var(--grid);fill:none}.ax{stroke:var(--soft);fill:none}.tri{fill:none;stroke:var(--soft);stroke-width:1.5}
+.vec{stroke:var(--blue);stroke-width:2.5;fill:none}.vec.r{stroke:var(--red);stroke-width:3.5}.aw{fill:var(--blue)}.aw.r{fill:var(--red)}
+.loc{fill:none;stroke:var(--red);stroke-width:2.5}.lv{fill:none;stroke:var(--blue);opacity:.35}.dom{fill:none;stroke:var(--ink);stroke-width:3}.ds{stroke:var(--red);stroke-dasharray:5 5;stroke-width:2;fill:none}.cur{fill:none;stroke:var(--blue);stroke-width:2.5}
+.o{fill:var(--red)}.o2{fill:var(--card);stroke:var(--red);stroke-width:3}.t{font:800 15px "Be Vietnam Pro",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px}.t.r{fill:var(--red)}
+.h{cursor:grab;touch-action:none}.h:focus{outline:none}.h:focus-visible .d{stroke:#e06a00;stroke-width:5}.h .d{fill:#0b3d78;stroke:#fff;stroke-width:2}.h.y .d{fill:var(--yel);stroke:#10233d}.h .z{fill:transparent}
+details{margin:10px 0 14px;max-width:66ch}summary{cursor:pointer;font-weight:600;padding:9px 14px;border:1.5px solid var(--line);border-radius:8px;width:max-content;max-width:100%}details[open]>summary{margin-bottom:12px}
+.tb{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:8px 0 12px}
+.q{border-top:2px solid var(--ink);padding:22px 0 26px}.src{color:var(--soft);font-size:14px;margin:0 0 6px}.ok{color:light-dark(#0b6b3a,#7ee0a8);font-weight:600}.no{color:var(--red);font-weight:600}
+footer{background:#0b2a52;color:#fff;font-size:15px}footer a{color:#fff}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header class="band hero" id="dinh-nghia"><div class="in two"><div>
+<h1>Tâm tỉ cự</h1>
+<p>Cho các điểm $A_1,\dots,A_n$ và các số thực $\alpha_1,\dots,\alpha_n$ (trọng số, có thể âm hoặc bằng $0$). Đặt</p>
+$$s=\sum\alpha_i,\qquad \vec F(M)=\sum\alpha_i\overrightarrow{MA_i}.$$
+<p><b>Định nghĩa.</b> Khi $s\ne0$, điểm $I$ duy nhất thỏa mãn $\vec F(I)=\vec 0$ được gọi là tâm tỉ cự của hệ điểm $\{(A_i,\alpha_i)\}$. Khi $s=0$, tâm tỉ cự không được định nghĩa.</p>
+<p><b>Hệ quả.</b> Với mọi điểm $M$: $\;\vec F(M)=s\,\overrightarrow{MI}$. Do đó $|\vec F(M)|=|s|\cdot MI$ chỉ phụ thuộc vào khoảng cách từ $M$ tới một điểm cố định.</p>
+<p>Trong hệ tọa độ: $x_I=\dfrac{\sum\alpha_ix_{A_i}}{s}$, tương tự với $y_I$, $z_I$.</p>
+<p><b>Cách dùng hình.</b> Kéo $A$, $B$, $C$, $M$ (hoặc chọn điểm rồi dùng phím mũi tên) và thay đổi trọng số. Các mũi tên xanh nối tiếp nhau là $\frac{\alpha_i}{s}\overrightarrow{MA_i}$; mũi tên đỏ là tổng của chúng.</p>
+</div><div class="stage" id="s1"></div></div></header>
+<nav aria-label="Mục lục"><a href="#dinh-nghia">Định nghĩa</a><a href="#ton-tai">Tồn tại</a><a href="#tinh-chat">Tính chất</a><a href="#leibniz">Leibniz</a><a href="#cuc-tri">Cực trị</a><a href="#khong-gian">Trong không gian</a><a href="#tu-kiem-tra">Tự kiểm tra</a></nav>
+<main>
+<section class="band" id="ton-tai"><div class="in two"><div>
+<h2>Tồn tại và duy nhất</h2>
+<p><b>Mệnh đề 1.</b> Với mọi điểm $M$, $N$: $\;\vec F(M)=\vec F(N)+s\,\overrightarrow{MN}$.</p>
+<details><summary>Chứng minh</summary><p>Theo quy tắc ba điểm, $\overrightarrow{MA_i}=\overrightarrow{MN}+\overrightarrow{NA_i}$. Nhân với $\alpha_i$ rồi lấy tổng theo $i$.</p></details>
+<p><b>Định lí 1.</b></p><ul><li>Nếu $s\ne0$ thì có đúng một điểm $I$ thỏa mãn $\vec F(I)=\vec0$.</li><li>Nếu $s=0$ thì $\vec F(M)$ không phụ thuộc $M$. Gọi giá trị không đổi đó là $\vec v$. Khi $\vec v\ne\vec0$, không có điểm nào triệt tiêu $\vec F$; khi $\vec v=\vec0$, mọi điểm đều triệt tiêu $\vec F$.</li></ul>
+<details><summary>Chứng minh</summary><p>Cố định một điểm $O$. Theo Mệnh đề 1, $\vec F(I)=\vec F(O)-s\,\overrightarrow{OI}$.</p><p>Với $s\ne0$: $\vec F(I)=\vec0\iff\overrightarrow{OI}=\frac1s\vec F(O)$. Vế phải là một vectơ xác định, nên có đúng một điểm $I$.</p><p>Với $s=0$: $\vec F(M)=\vec F(N)$ với mọi $M$, $N$, từ đó suy ra kết luận.</p></details>
+</div><div>
+<h3 style="margin-top:0">Quan sát trên hình ở đầu trang</h3>
+<ol><li>Chọn bộ $(1;1;-2)$ rồi kéo $M$. Vectơ đỏ tịnh tiến theo $M$ nhưng không đổi hướng và độ dài.</li><li>Chọn $(1;1;1)$, sau đó giảm $\gamma$ từng bước xuống $-1{,}5$. Tổng $s$ giảm về $0{,}5$ và $I$ đi xa dần: $\overrightarrow{OI}=\frac1s\vec F(O)$ có mẫu số nhỏ dần.</li><li>Giữ nguyên trọng số và kéo $M$. Điểm $I$ không thay đổi, vì định nghĩa của $I$ không chứa $M$.</li></ol>
+<p><b>Ví dụ 1.</b> Cho $A(1;2;0)$, $B(3;0;1)$, $C(0;1;-2)$.</p><p>Hệ $\{(A,2),(B,1),(C,-1)\}$ có $s=2$ và $I\left(\frac52;\frac32;\frac32\right)$, nên $2\overrightarrow{MA}+\overrightarrow{MB}-\overrightarrow{MC}=2\overrightarrow{MI}$.</p><p>Hệ $\{(A,1),(B,1),(C,-2)\}$ có $s=0$ và $\overrightarrow{MA}+\overrightarrow{MB}-2\overrightarrow{MC}=(4;0;5)$ với mọi $M$.</p>
+</div></div></section>
+
+<section class="band" id="tinh-chat"><div class="in"><div class="two"><div>
+<h2>Tính chất</h2>
+<p><b>Mệnh đề 2 (thuần nhất).</b> Với $k\ne0$ và $s\ne0$, hai hệ $\{(A_i,\alpha_i)\}$ và $\{(A_i,k\alpha_i)\}$ có cùng tâm tỉ cự. Tâm tỉ cự chỉ phụ thuộc vào tỉ số $\alpha_1:\dots:\alpha_n$.</p>
+<p><b>Mệnh đề 3 (quy tắc gộp).</b> Chia hệ thành hai nhóm $J$ và $K$, với $s_J=\sum_{i\in J}\alpha_i\ne0$ và $s\ne0$. Gọi $I_J$ là tâm tỉ cự của nhóm $J$. Tâm tỉ cự của cả hệ trùng với tâm tỉ cự của hệ gồm $(I_J,s_J)$ và các điểm của nhóm $K$.</p>
+<details><summary>Chứng minh</summary><p>$\sum_{i\in J}\alpha_i\overrightarrow{MA_i}=s_J\overrightarrow{MI_J}$ với mọi $M$. Hàm vectơ của hai hệ bằng nhau tại mọi điểm, nên chúng triệt tiêu tại cùng một điểm.</p></details>
+<p>Điều kiện $s_J\ne0$ là cần thiết: nếu $s_J=0$ thì nhóm $J$ không thể thay bằng một điểm.</p>
+<p><b>Mệnh đề 4 (hai điểm).</b> Với $\alpha\beta\ne0$, $\alpha+\beta\ne0$, điểm $I$ thuộc đường thẳng $AB$ và $|\alpha|\,IA=|\beta|\,IB$. Nếu $\alpha\beta>0$ thì $I$ nằm giữa $A$ và $B$; nếu $\alpha\beta<0$ thì $I$ nằm ngoài đoạn $AB$, về phía điểm có trọng số với giá trị tuyệt đối lớn hơn.</p>
+</div><div class="stage" id="s2"></div></div>
+<div class="two gap"><div>
+<h3>Tọa độ tỉ cự</h3>
+<p><b>Mệnh đề 5.</b> Cho tam giác $ABC$. Mỗi điểm $P$ thuộc mặt phẳng $(ABC)$ là tâm tỉ cự của đúng một hệ $\{(A,x),(B,y),(C,z)\}$ với $x+y+z=1$. Điểm $P$ nằm trong tam giác khi và chỉ khi $x,y,z>0$.</p>
+<details><summary>Chứng minh</summary><p>Vì $\overrightarrow{AB}$, $\overrightarrow{AC}$ không cùng phương, có đúng một cặp $(y,z)$ sao cho $\overrightarrow{AP}=y\overrightarrow{AB}+z\overrightarrow{AC}$. Đặt $x=1-y-z$. Điểm $P$ nằm trong tam giác khi và chỉ khi $y>0$, $z>0$, $y+z<1$.</p></details>
+<p><b>Mệnh đề 6 (hệ thức diện tích).</b> Nếu $P$ nằm trong tam giác và $S_a,S_b,S_c$ là diện tích các tam giác $PBC$, $PCA$, $PAB$ thì $S_a\overrightarrow{PA}+S_b\overrightarrow{PB}+S_c\overrightarrow{PC}=\vec0$.</p>
+<details><summary>Chứng minh</summary><p>Gọi $D=AP\cap BC$. Hai tam giác $PAB$, $PAC$ chung cạnh $PA$ nên $\frac{DB}{DC}=\frac{S_c}{S_b}$, suy ra $S_b\overrightarrow{PB}+S_c\overrightarrow{PC}=(S_b+S_c)\overrightarrow{PD}$.</p><p>Mặt khác $\frac{PA}{PD}=\frac{S_b+S_c}{S_a}$ và $P$ nằm giữa $A$ và $D$, nên $S_a\overrightarrow{PA}=-(S_b+S_c)\overrightarrow{PD}$. Cộng hai đẳng thức.</p></details>
+<div class="tb"><table><thead><tr><th>Điểm</th><th>Trọng số tại $A:B:C$</th></tr></thead><tbody><tr><td>Trọng tâm</td><td>$1:1:1$</td></tr><tr><td>Tâm đường tròn nội tiếp</td><td>$a:b:c$</td></tr><tr><td>Tâm đường tròn ngoại tiếp (tam giác nhọn)</td><td>$\sin2A:\sin2B:\sin2C$</td></tr><tr><td>Trực tâm (tam giác nhọn)</td><td>$\tan A:\tan B:\tan C$</td></tr></tbody></table></div>
+</div><div class="stage" id="s3"></div></div></div></section>
+
+<section class="band" id="leibniz"><div class="in two"><div>
+<h2>Công thức Leibniz và tập hợp điểm</h2>
+<p>Với cùng hệ điểm, đặt $\varphi(M)=\sum\alpha_iMA_i^2$.</p>
+<p><b>Định lí 2.</b> Với mọi điểm $M$ và $O$: $$\varphi(M)=s\,MO^2+2\,\overrightarrow{MO}\cdot\vec F(O)+\varphi(O).$$</p>
+<div class="rule"><p>Nếu $s\ne0$: $\;\varphi(M)=s\,MI^2+\varphi(I)$.</p><p>Nếu $s=0$: $\;\varphi(M)=\varphi(O)+2\,\overrightarrow{MO}\cdot\vec v$.</p></div>
+<details><summary>Chứng minh</summary><p>$MA_i^2=(\overrightarrow{MO}+\overrightarrow{OA_i})^2=MO^2+2\,\overrightarrow{MO}\cdot\overrightarrow{OA_i}+OA_i^2$. Nhân với $\alpha_i$ và lấy tổng. Chọn $O\equiv I$ thì $\vec F(I)=\vec0$ và số hạng ở giữa triệt tiêu. Khi $s=0$, số hạng đầu triệt tiêu và $\vec F(O)=\vec v$.</p></details>
+<p><b>Định lí 3 (giá trị tại tâm tỉ cự).</b> Nếu $s\ne0$ thì với mọi điểm $O$: $$\varphi(I)=\sum\alpha_iOA_i^2-s\,OI^2=\frac1s\sum_{i\lt j}\alpha_i\alpha_j\,A_iA_j^2.$$</p>
+<details><summary>Chứng minh</summary><p>Đẳng thức thứ nhất là Định lí 2 với $M\equiv O$. Để có đẳng thức thứ hai, thay $M\equiv A_j$: $\sum_i\alpha_iA_jA_i^2=s\,A_jI^2+\varphi(I)$. Nhân với $\alpha_j$ rồi lấy tổng theo $j$: $\sum_{i,j}\alpha_i\alpha_jA_iA_j^2=2s\,\varphi(I)$.</p></details>
+<p><b>Tập hợp điểm.</b> Phần bậc hai của $\varphi$ theo tọa độ của $M$ là $s(x^2+y^2+z^2)$. Vì vậy tập hợp $\{M:\varphi(M)=k\}$ trong không gian là:</p>
+<ul><li>khi $s\ne0$, đặt $\rho=\frac{k-\varphi(I)}s$: mặt cầu tâm $I$ bán kính $\sqrt\rho$ nếu $\rho>0$, điểm $I$ nếu $\rho=0$, tập rỗng nếu $\rho<0$;</li><li>khi $s=0$, $\vec v\ne\vec0$: một mặt phẳng nhận $\vec v$ làm vectơ pháp tuyến;</li><li>khi $s=0$, $\vec v=\vec0$: toàn bộ không gian hoặc tập rỗng.</li></ul>
+<p>Hình tương tác là trường hợp phẳng: mặt cầu trở thành đường tròn, mặt phẳng trở thành đường thẳng.</p>
+</div><div class="stage" id="s4"></div></div></section>
+
+<section class="band" id="cuc-tri"><div class="in two"><div>
+<h2>Cực trị khi M thuộc một tập cho trước</h2>
+<p>Giả sử $s\ne0$ và $M$ thay đổi trong tập $\mathcal D$. Vì $|\vec F(M)|=|s|\,MI$ và $\varphi(M)=s\,MI^2+\varphi(I)$, bài toán quy về khảo sát $MI$ trên $\mathcal D$.</p>
+<div class="tb"><table><thead><tr><th></th><th>$MI$ nhỏ nhất</th><th>$MI$ lớn nhất</th></tr></thead><tbody><tr><td>$|\vec F(M)|$</td><td>nhỏ nhất</td><td>lớn nhất</td></tr><tr><td>$\varphi(M)$, $s>0$</td><td>nhỏ nhất</td><td>lớn nhất</td></tr><tr><td>$\varphi(M)$, $s<0$</td><td>lớn nhất</td><td>nhỏ nhất</td></tr></tbody></table></div>
+<h3>Mặt phẳng, đường thẳng</h3>
+<p>Gọi $H$ là hình chiếu vuông góc của $I$ lên $\mathcal D$. Với mọi $M\in\mathcal D$, $MI^2=IH^2+HM^2\ge IH^2$, dấu bằng xảy ra khi và chỉ khi $M\equiv H$. Trên $\mathcal D$, $MI$ không có giá trị lớn nhất.</p>
+<h3>Mặt cầu tâm $J$, bán kính $R$</h3>
+<p>Nếu $I\not\equiv J$ thì $|IJ-R|\le MI\le IJ+R$. Hai dấu bằng xảy ra lần lượt tại $M_1$, $M_2$ với $\overrightarrow{JM_1}=\frac R{JI}\overrightarrow{JI}$ và $\overrightarrow{JM_2}=-\frac R{JI}\overrightarrow{JI}$. Nếu $I\equiv J$ thì $\varphi$ không đổi trên mặt cầu.</p>
+<h3>Trường hợp $s=0$, $\vec v\ne\vec0$</h3>
+<p>$\varphi$ có bậc không quá $1$ theo tọa độ của $M$. Trên mặt phẳng, $\varphi$ không đổi nếu $\vec v$ là vectơ pháp tuyến; nếu không, $\varphi$ nhận mọi giá trị thực. Trên mặt cầu, $\varphi(J)-2R|\vec v|\le\varphi(M)\le\varphi(J)+2R|\vec v|$; cận trên đạt khi $\overrightarrow{MJ}$ cùng hướng $\vec v$.</p>
+</div><div class="stage" id="s5"></div></div></section>
+
+<section class="band" id="khong-gian"><div class="in two"><div>
+<h2>Trong hệ tọa độ $Oxyz$</h2>
+<ol><li>Đọc trọng số $\alpha_i$ và tính $s$. Nếu $s=0$, dùng công thức của trường hợp $s=0$.</li><li>Tính $I$ và viết biểu thức dưới dạng $|s|\,MI$ hoặc $s\,MI^2+\varphi(I)$.</li><li>Dựa vào dấu của $s$, xác định cần $MI$ nhỏ nhất hay lớn nhất, và kiểm tra cực trị có tồn tại trên $\mathcal D$ không.</li><li>Tìm $M$. Với $(P)$ có vectơ pháp tuyến $\vec n$, hình chiếu của $I$ là giao của $(P)$ với đường thẳng qua $I$ có vectơ chỉ phương $\vec n$.</li><li>Nếu đề hỏi giá trị cực trị, tính $s\,MI^2+\varphi(I)$ và đối chiếu bằng cách thay trực tiếp tọa độ $M$.</li></ol>
+<h3>Các điểm cần kiểm tra</h3>
+<ul><li>$|\alpha\overrightarrow{MA}+\beta\overrightarrow{MB}|$, $\alpha MA^2+\beta MB^2$ và $\alpha MA+\beta MB$ là ba hàm khác nhau. Khi $\alpha+\beta\ne0$, hai hàm đầu quy về $MI$; hàm thứ ba thì không.</li><li>Với trọng số âm, $\varphi(I)$ có thể âm.</li><li>Với tích vô hướng, mỗi số hạng $k\,\overrightarrow{MA_i}\cdot\overrightarrow{MA_j}$ $(i\ne j)$ đóng góp $\frac k2$ vào trọng số của $A_i$ và $\frac k2$ vào trọng số của $A_j$.</li></ul>
+</div><div>
+<p><b>Ví dụ 2.</b> Cho $A(1;2;0)$, $B(3;0;1)$, $C(0;1;-2)$ và $(P):x+y+z-1=0$. Tìm $M\in(P)$ để $T=2MA^2+MB^2-MC^2$ nhỏ nhất.</p>
+<details><summary>Bước 1–2: tâm tỉ cự</summary><p>$s=2+1-1=2>0$, $I\left(\frac52;\frac32;\frac32\right)$ và $T=2MI^2+\varphi(I)$.</p></details>
+<details><summary>Bước 3–4: vị trí của $M$</summary><p>Vì $s>0$, $T$ nhỏ nhất khi $M$ là hình chiếu của $I$ lên $(P)$. Thay $\left(\frac52-t;\frac32-t;\frac32-t\right)$ vào $(P)$: $t=\frac32$, nên $M(1;0;0)$.</p></details>
+<details><summary>Bước 5: giá trị</summary><p>$\varphi(I)=2\cdot5+10-5-2\cdot\frac{43}4=-\frac{13}2$ và $MI^2=\frac{27}4$, nên $T_{\min}=2\cdot\frac{27}4-\frac{13}2=7$.</p><p>Thay trực tiếp $M(1;0;0)$: $2\cdot4+5-6=7$.</p></details>
+<p><b>Ví dụ 3.</b> Cho $A(1;0;0)$, $B(0;1;1)$. Khảo sát $T=MA^2-2MB^2$ khi $M\in(Oxy)$.</p>
+<details><summary>Lời giải</summary><p>$s=-1<0$, $I(-1;2;2)$ và $\varphi(I)=\frac{1\cdot(-2)}{-1}AB^2=6$, nên $T=-MI^2+6$.</p><p>Trên $(Oxy)$, $MI$ nhỏ nhất bằng $2$ tại $M(-1;2;0)$, do đó $T$ có giá trị lớn nhất bằng $2$. Vì $MI$ không bị chặn trên, $T$ không có giá trị nhỏ nhất.</p></details>
+</div></div></section>
+
+<section class="band" id="tu-kiem-tra"><div class="in"><h2>Tự kiểm tra</h2>
+<p>Tám câu trích từ đề thi và đề kiểm tra, trong không gian $Oxyz$. Đáp số nhập được dưới dạng số nguyên, số thập phân hoặc phân số, ví dụ 7/2.</p>
+<div id="ds"></div></div></section>
+</main>
+<footer class="band"><div class="in"><p>Đề được lấy qua các trang đã dẫn, truy cập tháng 12/2026. Cách diễn đạt được chuẩn hóa. Mã đề chỉ được ghi khi nguồn có công bố.</p><p>Cùng chuỗi bài: <a href="https://k4doz.github.io/ly-thuyet-do-thi/">Lý thuyết đồ thị</a>.</p></div></footer>
+<noscript><p class="band">Trang này cần JavaScript để hiển thị công thức và hình tương tác.</p></noscript>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
+<script src="tam.js"></script><script src="cau-hoi.js"></script>
+<script>{
+const $=id=>document.getElementById(id),R=String.raw,{F,phi,tam,sub,len,sum,dot,chieu,toaDo}=TAM;
+const X=t=>window.katex?katex.renderToString(t,{throwOnError:false}):t.replace(/</g,'&lt;');
+const num=x=>{const r=Math.round(x*100)/100;return (r===0?0:r).toLocaleString('vi-VN',{maximumFractionDigits:2,useGrouping:false})};
+const n=x=>num(x).replace(',','{,}'),pr=x=>x<0?`(${n(x)})`:n(x),td=p=>`(${n(p[0])};${n(p[1])})`;
+const AB=['A','B','C'],GT=['α','β','γ'],W=15;
+
+// Khung hình: mặt phẳng rộng 15 đơn vị, cao 10 đơn vị, gốc ở giữa. Mọi điểm trong pts đều kéo được; draw trả về hình và các dòng số liệu.
+function khung(host,{pts,w,presets,extra='',draw,fix}){
+  const id=host.id;
+  host.innerHTML=`${extra}<svg role="group" aria-label="Hình tương tác, các điểm có thể kéo"><g class="art"></g>${Object.keys(pts).map(k=>`<g class="h${/[MP]/.test(k)?' y':''}" data-k="${k}" tabindex="0" role="button"><circle class="z" r="22"/><circle class="d" r="8"/></g>`).join('')}<g class="lab" pointer-events="none"></g></svg>`+
+    (w?`<div class="sl">${w.map((_,i)=>`<div><label for="${id}w${i}">${GT[i]} = <output></output></label><input type="range" id="${id}w${i}" min="-3" max="3" step="0.5"></div>`).join('')}</div>`:'')+
+    (presets?`<div class="row" role="group" aria-label="Bộ trọng số">${presets.map((p,i)=>`<button data-p="${i}">(${p.map(num).join('; ')})</button>`).join('')}</div>`:'')+`<div class="msg"></div>`;
+  const svg=host.querySelector('svg'),art=svg.querySelector('.art'),lab=svg.querySelector('.lab'),hs=[...svg.querySelectorAll('.h')],msg=host.querySelector('.msg'),outs=host.querySelectorAll('output');
+  let u=40;
+  const px=p=>[(p[0]+W/2)*u,(5-p[1])*u],f=x=>x.toFixed(1);
+  const g={
+    line:(a,b,c)=>{a=px(a);b=px(b);return `<line class="${c}" x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}"/>`},
+    // đường thẳng qua p, vectơ chỉ phương d, kéo dài ra ngoài khung
+    full:(p,d,c)=>{const k=40/len(d);return g.line(p.map((x,i)=>x-k*d[i]),p.map((x,i)=>x+k*d[i]),c)},
+    circ:(p,r,c)=>{p=px(p);return `<circle class="${c}" cx="${f(p[0])}" cy="${f(p[1])}" r="${f(r*u)}"/>`},
+    dot:(p,c='o')=>{p=px(p);return `<circle class="${c}" cx="${f(p[0])}" cy="${f(p[1])}" r="6"/>`},
+    text:(p,t,c='')=>{p=px(p);return `<text class="t ${c}" x="${f(p[0]+11)}" y="${f(p[1]-10)}">${t}</text>`},
+    vec:(a,b,c='')=>{const A=px(a),B=px(b),L=Math.hypot(B[0]-A[0],B[1]-A[1]);if(L<3)return'';const e=[(B[0]-A[0])/L,(B[1]-A[1])/L],h=Math.min(12,L),q=[B[0]-h*e[0],B[1]-h*e[1]];
+      return `<line class="vec ${c}" x1="${f(A[0])}" y1="${f(A[1])}" x2="${f(q[0])}" y2="${f(q[1])}"/><path class="aw ${c}" d="M${f(B[0])} ${f(B[1])}L${f(q[0]-e[1]*6)} ${f(q[1]+e[0]*6)}L${f(q[0]+e[1]*6)} ${f(q[1]-e[0]*6)}Z"/>`},
+    poly:(P,c)=>`<polygon class="${c}" points="${P.map(p=>px(p).map(f).join()).join(' ')}"/>`
+  };
+  function ve(){
+    const wd=svg.clientWidth||600;u=wd/W;svg.style.height=10*u+'px';svg.setAttribute('viewBox',`0 0 ${wd} ${10*u}`);
+    if(fix)fix(pts);
+    let grid='';for(let i=-7;i<=7;i++)grid+=g.line([i,-5],[i,5],i?'gr':'ax');for(let i=-5;i<=5;i++)grid+=g.line([-7.5,i],[7.5,i],i?'gr':'ax');
+    const o=draw(pts,w,g);art.innerHTML=grid+o.art;msg.innerHTML=o.msg.map(m=>`<p>${m}</p>`).join('');
+    lab.innerHTML=(o.lab||'')+Object.keys(pts).map(k=>g.text(pts[k],k)).join('');
+    hs.forEach(h=>{const p=pts[h.dataset.k],q=px(p);h.setAttribute('transform',`translate(${f(q[0])} ${f(q[1])})`);h.setAttribute('aria-label',`Điểm ${h.dataset.k} (${num(p[0])}; ${num(p[1])}), dùng phím mũi tên để di chuyển`)});
+    outs.forEach((e,i)=>{e.textContent=num(w[i]);$(id+'w'+i).value=w[i]});
+    host.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',presets[b.dataset.p].every((x,i)=>x===w[i])));
+  }
+  const dat=(k,x,y)=>{pts[k]=[Math.max(-7.2,Math.min(7.2,x)),Math.max(-4.7,Math.min(4.7,y))];ve()};
+  hs.forEach(h=>{const k=h.dataset.k;
+    h.onpointerdown=e=>h.setPointerCapture(e.pointerId);
+    h.onpointermove=e=>{if(!h.hasPointerCapture(e.pointerId))return;const r=svg.getBoundingClientRect();dat(k,(e.clientX-r.left)/u-W/2,5-(e.clientY-r.top)/u)};
+    h.onkeydown=e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(!d)return;e.preventDefault();const s=e.shiftKey?1:.25;dat(k,pts[k][0]+d[0]*s,pts[k][1]+d[1]*s)}});
+  if(w)w.forEach((_,i)=>$(id+'w'+i).oninput=e=>{w[i]=+e.target.value;ve()});
+  host.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{presets[b.dataset.p].forEach((x,i)=>w[i]=x);ve()});
+  let cu=0;const ro=new ResizeObserver(()=>{if(!svg.isConnected)return ro.disconnect();if(svg.clientWidth!==cu){cu=svg.clientWidth;ve()}});ro.observe(svg);ve();
+  return ve;
+}
+const ba=p=>[p.A,p.B,p.C];
+const ngoai=I=>Math.abs(I[0])>7.5||Math.abs(I[1])>5?' (nằm ngoài khung hình)':'';
+const tong=w=>X(`s=${n(sum(w))}`);
+
+// 1. Định nghĩa
+khung($('s1'),{pts:{A:[-4,-2],B:[3,-3],C:[1,3.5],M:[-5,2.5]},w:[1,1,1],presets:[[1,1,1],[2,1,-1],[1,1,0],[1,1,-2]],draw(p,w,g){
+  const P=ba(p),I=tam(P,w),s=sum(w),k=I?1/s:1/3,v=F(p.M,P,w);let q=p.M,a=g.poly(P,'tri');
+  P.forEach((A,i)=>{const r=q.map((x,j)=>x+k*w[i]*(A[j]-p.M[j]));a+=g.vec(q,r);q=r});a+=g.vec(p.M,q,'r');
+  return I?{art:a+g.dot(I),lab:g.text(I,'I','r'),msg:[`${tong(w)}, ${X(`I${td(I)}`)}${ngoai(I)}`,X(R`\vec F(M)=${td(v)}=${pr(s)}\,\overrightarrow{MI}`),X(R`|\vec F(M)|=${n(len(v))},\quad |s|\cdot MI=${n(Math.abs(s))}\cdot ${n(len(sub(I,p.M)))}`)+' (làm tròn đến hàng phần trăm)']}
+   :{art:a,msg:[`${tong(w)}: không có tâm tỉ cự.`,X(R`\vec F(M)=\vec v=${td(v)}`)+' với mọi '+X('M')+'.',`Khi ${X('s=0')}, các mũi tên biểu diễn ${X(R`\tfrac13\alpha_i\overrightarrow{MA_i}`)} và tổng của chúng.`]};
+}});
+
+// 2. Quy tắc gộp
+{let nh=[0,1];const h=$('s2');
+const ve=khung(h,{pts:{A:[-5,-3],B:[4,-3],C:[0,3.5]},w:[1,2,1],presets:[[1,2,1],[3,2,1],[2,-1,2],[1,-1,2]],
+ extra:`<p class="goal">Chọn hai điểm gộp trước</p><div class="row" role="group" aria-label="Nhóm gộp trước" style="margin:0 0 10px">${[[0,1],[1,2],[0,2]].map(c=>`<button data-g="${c}">${AB[c[0]]} và ${AB[c[1]]}</button>`).join('')}</div>`,
+ draw(p,w,g){const P=ba(p),I=tam(P,w),J=nh.map(i=>P[i]),wj=nh.map(i=>w[i]),IJ=tam(J,wj),c=[0,1,2].find(i=>!nh.includes(i)),sj=sum(wj),t=AB[nh[0]]+', '+AB[nh[1]];
+  let a=g.poly(P,'tri'),l='';const m=[`${tong(w)}, trọng số của nhóm: ${X(`s_J=${n(sj)}`)}`];
+  if(IJ){a+=g.line(J[0],IJ,'ds')+g.line(J[1],IJ,'ds')+g.line(IJ,P[c],'cur');if(I)a+=g.line(IJ,I,'cur');a+=g.dot(IJ,'o2');l+=g.text(IJ,'I′','r');m.push(`Gộp ${t} thành ${X(`(I',${n(sj)})`)} với ${X(`I'${td(IJ)}`)}${ngoai(IJ)}`)}
+  else m.push(`Nhóm ${t} có tổng trọng số bằng 0 nên không gộp được. Cần chọn nhóm khác.`);
+  if(I){a+=g.dot(I);l+=g.text(I,'I','r');m.push(IJ?`Tâm tỉ cự của ${X(R`\{(I',${n(sj)}),(${AB[c]},${n(w[c])})\}`)} là ${X(`I${td(I)}`)}${ngoai(I)}, không phụ thuộc nhóm được chọn.`:`Hệ ba điểm vẫn có tâm tỉ cự ${X(`I${td(I)}`)}${ngoai(I)}.`)}else m.push('Tổng ba trọng số bằng 0: hệ không có tâm tỉ cự.');
+  return{art:a,lab:l,msg:m}}});
+const nut=()=>h.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===String(nh)));
+h.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{nh=b.dataset.g.split(',').map(Number);nut();ve()});nut()}
+
+// 3. Tọa độ tỉ cự
+khung($('s3'),{pts:{A:[-5,-3],B:[5,-2.5],C:[-1,4],P:[-.5,-.5]},extra:'<p class="goal">Kéo P vào trong, lên cạnh và ra ngoài tam giác</p>',draw(p,_,g){
+  const t=toaDo(p.P,p.A,p.B,p.C),a=g.poly(ba(p),'tri')+ba(p).map(q=>g.line(p.P,q,'ds')).join('');
+  if(!t)return{art:a,msg:['Ba điểm A, B, C thẳng hàng: không có tam giác.']};
+  const d=t.map(x=>Math.abs(x)<5e-3?0:Math.sign(x)),S=Math.abs((p.B[0]-p.A[0])*(p.C[1]-p.A[1])-(p.B[1]-p.A[1])*(p.C[0]-p.A[0]))/2;
+  return{art:a,msg:[X(R`x=${n(t[0])},\quad y=${n(t[1])},\quad z=${n(t[2])}`),X(R`S_{PBC}=${n(Math.abs(t[0])*S)},\;S_{PCA}=${n(Math.abs(t[1])*S)},\;S_{PAB}=${n(Math.abs(t[2])*S)}`),
+   d.every(x=>x>0)?'Ba tọa độ dương: P nằm trong tam giác.':d.some(x=>x<0)?'Có tọa độ âm: P nằm ngoài tam giác.':'Có tọa độ bằng 0 (sau làm tròn), không có tọa độ âm: P nằm trên cạnh của tam giác.']}}});
+
+// 4. Leibniz, tập hợp điểm
+khung($('s4'),{pts:{A:[-3,-2],B:[3,-1.5],C:[0,2.5],M:[2.5,2]},w:[1,1,1],presets:[[1,1,1],[1,-3,0],[-1,-1,1],[1,-1,0]],extra:`<p class="goal">Đường đỏ: các điểm X có φ(X) = φ(M)</p>`,draw(p,w,g){
+  const P=ba(p),I=tam(P,w),s=sum(w),k=phi(p.M,P,w);let a=g.poly(P,'tri');
+  if(I){const r=len(sub(p.M,I)),c=phi(I,P,w);for(let i=1;i<=16;i++)a+=g.circ(I,i,'lv');
+   return{art:a+g.circ(I,r,'loc')+g.line(p.M,I,'ds')+g.dot(I),lab:g.text(I,'I','r'),msg:[`${tong(w)}, ${X(`I${td(I)}`)}${ngoai(I)}, ${X(`MI=${n(r)}`)}`,X(R`\varphi(I)=${n(c)},\quad s\,MI^2=${n(s*r*r)}`),X(R`\varphi(M)=${n(s*r*r)}+${pr(c)}=${n(k)}`),`Tập hợp là đường tròn tâm ${X('I')}. Giá trị ${X(R`\varphi(M)`)} ${s>0?'tăng':'giảm'} khi ${X('M')} ra xa ${X('I')}, vì ${X(s>0?'s>0':'s<0')}.`]}}
+  const v=F(p.M,P,w);
+  if(len(v)<1e-9)return{art:a,msg:[`${tong(w)}, ${X(R`\vec v=\vec0`)}: ${X(R`\varphi(M)=${n(k)}`)} với mọi ${X('M')}.`]};
+  const d=[-v[1],v[0]],e=v.map(x=>x/len(v));for(let i=-16;i<=16;i++)if(i)a+=g.full(p.M.map((x,j)=>x+i*e[j]),d,'lv');
+  return{art:a+g.full(p.M,d,'loc')+g.vec(p.M,p.M.map((x,j)=>x+2*e[j]),'r'),msg:[`${tong(w)}, ${X(R`\vec v=${td(v)}`)}, ${X(R`\varphi(M)=${n(k)}`)}`,`Tập hợp là đường thẳng qua ${X('M')} vuông góc với ${X(R`\vec v`)}. Mũi tên đỏ chỉ hướng của ${X(R`\vec v`)}, không biểu diễn độ dài.`]}}});
+
+// 5. Cực trị trên đường thẳng hoặc đường tròn
+{let tron=false,hien=false;const h=$('s5'),Rr=2.5;
+const extra=`<p class="goal">Kéo M để tìm điểm làm φ(M) nhỏ nhất hoặc lớn nhất, sau đó đối chiếu</p><div class="row" style="margin:0 0 10px"><button data-d="0">Đường thẳng EF</button><button data-d="1">Đường tròn tâm J</button><button data-hien>Hiện điểm cực trị</button></div>`;
+const bo=[[1,1,1],[1,1,-1],[1,-3,0],[1,1,-2]],w=[1,1,1];let A={A:[-4,1],B:[0,3],C:[4,2.5]},E={E:[-6,-3.5],F:[6,-1.5]},J={J:[2,-1.5]},M=[-3,-3];
+function dung(){
+ const pts=tron?{...A,...J,M}:{...A,...E,M};
+ // Tham số t của M: khoảng cách có dấu tính từ trung điểm EF, hoặc góc trên đường tròn.
+ const diem=(p,t)=>{if(tron)return[p.J[0]+Rr*Math.cos(t),p.J[1]+Rr*Math.sin(t)];const d=sub(p.F,p.E),L=len(d);return p.E.map((x,i)=>(x+p.F[i])/2+t*d[i]/L)};
+ khung(h,{pts,w,presets:bo,extra,fix(p){
+   if(tron){const d=sub(p.M,p.J),l=len(d);p.M=l<1e-9?[p.J[0]+Rr,p.J[1]]:p.J.map((x,i)=>x+Rr*d[i]/l)}
+   else{if(len(sub(p.F,p.E))<.5)p.F=[p.E[0]+(p.E[0]>0?-1:1),p.E[1]];p.M=chieu(p.M,p.E,p.F)}
+   A={A:p.A,B:p.B,C:p.C};M=p.M;if(tron)J={J:p.J};else E={E:p.E,F:p.F}},
+  draw(p,w,g){const P=ba(p),I=tam(P,w),s=sum(w),k=phi(p.M,P,w),v=I?null:F(p.M,P,w),fm=x=>X(R`\varphi=${n(phi(x,P,w))}`);
+   let a=tron?g.circ(p.J,Rr,'dom'):g.full(p.E,sub(p.F,p.E),'dom'),l='';const m=[I?`${tong(w)}, ${X(`I${td(I)}`)}${ngoai(I)}, ${X(`MI=${n(len(sub(p.M,I)))}`)}`:`${tong(w)}, ${X(R`\vec v=${td(v)}`)}`,`<b>${X(R`\varphi(M)=${n(k)}`)}</b>`];
+   if(I){a+=g.dot(I)+g.line(I,p.M,'ds');l+=g.text(I,'I','r')}
+   if(hien){const them=(x,t)=>{a+=g.dot(x,'o2');l+=g.text(x,t,'r')};
+    if(!tron){const d=sub(p.F,p.E);
+     if(I){const H=chieu(I,p.E,p.F);a+=g.line(I,H,'cur');them(H,'H');m.push(`${X(s>0?'s>0':'s<0')}: tại hình chiếu ${X('H')}, ${X(R`\varphi`)} ${s>0?'nhỏ nhất':'lớn nhất'}, ${fm(H)}. Không có giá trị ${s>0?'lớn nhất':'nhỏ nhất'} trên đường thẳng.`)}
+     else m.push(Math.abs(dot(v,d))<1e-9?`${X(R`\vec v`)} vuông góc với đường thẳng hoặc bằng ${X(R`\vec0`)}: ${X(R`\varphi`)} không đổi trên đường thẳng.`:`${X(R`\varphi`)} là hàm bậc nhất trên đường thẳng: không có giá trị lớn nhất và nhỏ nhất.`)}
+    else{const d=I?sub(I,p.J):v,L=len(d);
+     if(L<1e-9)m.push(`${X(R`\varphi`)} không đổi trên đường tròn.`);
+     else{const x1=p.J.map((x,i)=>x+Rr*d[i]/L),x2=p.J.map((x,i)=>x-Rr*d[i]/L),nn=!I||s>0;if(I)a+=g.full(p.J,d,'lv');them(x1,'M₁');them(x2,'M₂');
+      m.push(`${X('M_1')}: ${nn?'nhỏ nhất':'lớn nhất'}, ${fm(x1)}. ${X('M_2')}: ${nn?'lớn nhất':'nhỏ nhất'}, ${fm(x2)}.`,I?`${X('M_1')} gần ${X('I')} nhất, ${X('M_2')} xa ${X('I')} nhất.`:`${X(R`\overrightarrow{M_2J}`)} cùng hướng ${X(R`\vec v`)}.`)}}}
+   // Đồ thị của φ theo vị trí của M trên tập đã chọn
+   const N=120,[t0,t1]=tron?[-Math.PI,Math.PI]:[-9,9],ys=[];for(let i=0;i<=N;i++)ys.push(phi(diem(p,t0+(t1-t0)*i/N),P,w));
+   const lo=Math.min(...ys),hi=Math.max(...ys),Y=y=>hi-lo<1e-6?55:100-90*(y-lo)/(hi-lo),tm=tron?Math.atan2(p.M[1]-p.J[1],p.M[0]-p.J[0]):dot(sub(p.M,diem(p,0)),sub(diem(p,1),diem(p,0)));
+   m.push(`<svg viewBox="0 0 400 112" style="height:auto" role="img" aria-label="Đồ thị của φ(M) theo vị trí của M"><path class="cur" d="M${ys.map((y,i)=>(400*i/N).toFixed(1)+' '+Y(y).toFixed(1)).join('L')}"/><circle class="o" r="6" cx="${(400*(tm-t0)/(t1-t0)).toFixed(1)}" cy="${Y(k).toFixed(1)}"/></svg>`,
+    tron?`Đồ thị của ${X(R`\varphi(M)`)} khi ${X('M')} đi một vòng, tính từ điểm bên trái của đường tròn.`:`Đồ thị của ${X(R`\varphi(M)`)} khi ${X('M')} đi dọc đường thẳng theo chiều từ ${X('E')} đến ${X('F')}.`);
+   return{art:a,lab:l,msg:m}}});
+ h.querySelectorAll('[data-d]').forEach(b=>{b.setAttribute('aria-pressed',+b.dataset.d===+tron);b.onclick=()=>{tron=b.dataset.d==='1';hien=false;dung();h.querySelector(`[data-d="${+tron}"]`).focus()}});
+ const bh=h.querySelector('[data-hien]');bh.setAttribute('aria-pressed',hien);bh.onclick=()=>{hien=!hien;dung();h.querySelector('[data-hien]').focus()};
+}
+dung()}
+
+// Tự kiểm tra
+$('ds').innerHTML=CAU_HOI.map((c,i)=>`<article class="q"><p class="src">Câu ${i+1}. ${c.src.replace(/&/g,'&amp;')} · <a href="${c.url}">nguồn</a></p><p>${c.q}</p>${c.note?`<p class="src">Ghi chú: ${c.note}</p>`:''}<div class="row"><label for="a${i}">Đáp số</label><input id="a${i}" autocomplete="off"><button class="main" data-c="${i}">Kiểm tra</button><span role="status"></span></div><details><summary>Lời giải</summary>${c.g}</details></article>`).join('');
+const cham=i=>{const v=TAM.doc($('a'+i).value),a=CAU_HOI[i].a,o=$('a'+i).parentNode.querySelector('[role=status]');
+ if(!v||v.length!==a.length){o.className='';o.textContent=a.length>1?'Nhập ba tọa độ, cách nhau bằng dấu chấm phẩy.':'Nhập một số.';return}
+ const ok=v.every((x,j)=>Math.abs(x-a[j])<5e-3);o.className=ok?'ok':'no';o.textContent=ok?'Đúng.':'Chưa đúng.'};
+$('ds').onclick=e=>{const b=e.target.closest('[data-c]');if(b)cham(b.dataset.c)};
+$('ds').onkeydown=e=>{if(e.key==='Enter'&&e.target.matches('input'))cham(e.target.id.slice(1))};
+if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
+}</script></body></html>
